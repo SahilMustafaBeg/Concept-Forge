@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 25.2.7.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.5in 11in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { background: transparent }
+		pre.western { font-family: "Liberation Mono", monospace; font-size: 10pt }
+		pre.cjk { font-family: "Noto Sans Mono CJK SC", monospace; font-size: 10pt }
+		pre.ctl { font-family: "Liberation Mono", monospace; font-size: 10pt }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre class="western">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Concept Forge: Global Architecture Registry&lt;/title&gt;
+    &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+    &lt;link href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+    &lt;style&gt;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;family=JetBrains+Mono&amp;display=swap');
+        
+        :root {
+            --brand-indigo: #6366f1;
+            --brand-slate: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--brand-slate);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .model-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .model-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--brand-indigo);
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 10px; }
+        
+        .modal-active { overflow: hidden; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;antialiased&quot;&gt;
+
+    &lt;!-- Navigation --&gt;
+    &lt;nav class=&quot;glass-nav sticky top-0 z-50 px-6 py-4&quot;&gt;
+        &lt;div class=&quot;max-w-7xl mx-auto flex justify-between items-center&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-2&quot;&gt;
+                &lt;div class=&quot;w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white shadow-lg&quot;&gt;
+                    &lt;i class=&quot;fas fa-layer-group text-xl&quot;&gt;&lt;/i&gt;
+                &lt;/div&gt;
+                &lt;span class=&quot;text-xl font-extrabold tracking-tighter text-slate-900&quot;&gt;CONCEPT&lt;span class=&quot;text-indigo-600&quot;&gt;FORGE&lt;/span&gt;&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600&quot;&gt;
+                &lt;a href=&quot;#&quot; class=&quot;hover:text-indigo-600 transition&quot; onclick=&quot;showView('registry')&quot;&gt;Registry&lt;/a&gt;
+                &lt;a href=&quot;#&quot; class=&quot;hover:text-indigo-600 transition&quot; onclick=&quot;showView('architect')&quot;&gt;The Architect&lt;/a&gt;
+                &lt;button onclick=&quot;showView('architect')&quot; class=&quot;bg-indigo-600 text-white px-5 py-2 rounded-full hover:bg-indigo-700 shadow-md transition&quot;&gt;Forge New Model&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Main Content --&gt;
+    &lt;main class=&quot;max-w-7xl mx-auto px-6 py-12&quot;&gt;
+        
+        &lt;!-- View 1: Registry (Library) --&gt;
+        &lt;div id=&quot;view-registry&quot; class=&quot;view-section&quot;&gt;
+            &lt;header class=&quot;mb-12&quot;&gt;
+                &lt;h2 class=&quot;text-4xl font-extrabold text-slate-900 tracking-tight mb-4&quot;&gt;Architecture &lt;span class=&quot;gradient-text&quot;&gt;Registry&lt;/span&gt;&lt;/h2&gt;
+                &lt;p class=&quot;text-slate-500 max-w-2xl text-lg&quot;&gt;Browse curated conceptual frameworks designed to tackle global existential bottlenecks.&lt;/p&gt;
+                
+                &lt;div class=&quot;mt-8 flex gap-4&quot;&gt;
+                    &lt;div class=&quot;relative flex-1 max-w-md&quot;&gt;
+                        &lt;i class=&quot;fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400&quot;&gt;&lt;/i&gt;
+                        &lt;input type=&quot;text&quot; placeholder=&quot;Search systems...&quot; class=&quot;w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-sm&quot;&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/header&gt;
+
+            &lt;div id=&quot;registryGrid&quot; class=&quot;grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8&quot;&gt;
+                &lt;!-- Initial Data will be injected here --&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- View 2: The Architect (Engine) --&gt;
+        &lt;div id=&quot;view-architect&quot; class=&quot;view-section hidden max-w-3xl mx-auto&quot;&gt;
+            &lt;div class=&quot;bg-white rounded-3xl p-8 border border-slate-200 shadow-xl&quot;&gt;
+                &lt;div class=&quot;text-center mb-8&quot;&gt;
+                    &lt;div class=&quot;inline-flex items-center justify-center w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl mb-4&quot;&gt;
+                        &lt;i class=&quot;fas fa-wand-magic-sparkles text-3xl&quot;&gt;&lt;/i&gt;
+                    &lt;/div&gt;
+                    &lt;h2 class=&quot;text-3xl font-bold text-slate-900&quot;&gt;Initiate System Design&lt;/h2&gt;
+                    &lt;p class=&quot;text-slate-500 mt-2&quot;&gt;Enter a problem space to generate a full technical architecture.&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;space-y-6&quot;&gt;
+                    &lt;div&gt;
+                        &lt;label class=&quot;block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wider&quot;&gt;Problem Domain&lt;/label&gt;
+                        &lt;input type=&quot;text&quot; id=&quot;domainInput&quot; placeholder=&quot;e.g., Post-Labor Socio-Economics&quot; class=&quot;w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;button id=&quot;generateBtn&quot; onclick=&quot;generateModel()&quot; class=&quot;w-full py-4 bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:bg-indigo-700 transform active:scale-[0.98] transition flex items-center justify-center gap-3&quot;&gt;
+                        &lt;i class=&quot;fas fa-bolt&quot;&gt;&lt;/i&gt; Architect Solution Model
+                    &lt;/button&gt;
+                &lt;/div&gt;
+
+                &lt;div id=&quot;loadingState&quot; class=&quot;hidden mt-12 text-center py-8&quot;&gt;
+                    &lt;div class=&quot;relative w-16 h-16 mx-auto mb-4&quot;&gt;
+                        &lt;div class=&quot;absolute inset-0 border-4 border-slate-100 rounded-full&quot;&gt;&lt;/div&gt;
+                        &lt;div class=&quot;absolute inset-0 border-4 border-indigo-600 rounded-full border-t-transparent animate-spin&quot;&gt;&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;p class=&quot;text-lg font-bold text-slate-800 animate-pulse&quot;&gt;Recursive Optimization in Progress...&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;!-- Modal for detailed view --&gt;
+    &lt;div id=&quot;modelModal&quot; class=&quot;fixed inset-0 z-[60] hidden flex items-center justify-center p-4&quot;&gt;
+        &lt;div class=&quot;absolute inset-0 bg-slate-900/60 backdrop-blur-md&quot; onclick=&quot;closeModal()&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;relative bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col&quot;&gt;
+            &lt;div class=&quot;p-6 border-b border-slate-100 flex justify-between items-center bg-white&quot;&gt;
+                &lt;div&gt;
+                    &lt;span id=&quot;modalCategory&quot; class=&quot;text-xs font-bold text-indigo-600 uppercase tracking-widest px-2 py-1 bg-indigo-50 rounded&quot;&gt;System Architecture&lt;/span&gt;
+                    &lt;h3 id=&quot;modalTitle&quot; class=&quot;text-2xl font-black text-slate-900 mt-1&quot;&gt;&lt;/h3&gt;
+                &lt;/div&gt;
+                &lt;button onclick=&quot;closeModal()&quot; class=&quot;w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-400&quot;&gt;
+                    &lt;i class=&quot;fas fa-times text-xl&quot;&gt;&lt;/i&gt;
+                &lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;p-8 overflow-y-auto grow&quot;&gt;
+                &lt;div class=&quot;grid grid-cols-1 lg:grid-cols-3 gap-8&quot;&gt;
+                    &lt;div class=&quot;lg:col-span-2 space-y-8&quot;&gt;
+                        &lt;div&gt;
+                            &lt;h4 class=&quot;text-sm font-bold text-slate-400 uppercase tracking-widest mb-3&quot;&gt;The Concept&lt;/h4&gt;
+                            &lt;p id=&quot;modalDesc&quot; class=&quot;text-slate-600 leading-relaxed text-lg&quot;&gt;&lt;/p&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;p-6 bg-emerald-50 rounded-2xl border border-emerald-100&quot;&gt;
+                            &lt;h4 class=&quot;text-sm font-bold text-emerald-700 uppercase tracking-widest mb-4&quot;&gt;Implementation Roadmap&lt;/h4&gt;
+                            &lt;div id=&quot;modalRoadmap&quot; class=&quot;space-y-4 text-sm text-emerald-900&quot;&gt;&lt;/div&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;h4 class=&quot;text-sm font-bold text-slate-400 uppercase tracking-widest mb-3&quot;&gt;Global Impact&lt;/h4&gt;
+                            &lt;p id=&quot;modalImpact&quot; class=&quot;text-slate-600 leading-relaxed&quot;&gt;&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;lg:col-span-1&quot;&gt;
+                        &lt;div class=&quot;p-6 bg-slate-900 rounded-2xl text-slate-300 font-mono text-xs shadow-xl&quot;&gt;
+                            &lt;h4 class=&quot;text-xs font-bold text-indigo-400 uppercase tracking-widest mb-4 font-sans&quot;&gt;Technical Architecture&lt;/h4&gt;
+                            &lt;div id=&quot;modalTech&quot; class=&quot;leading-relaxed space-y-4&quot;&gt;&lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        const apiKey = &quot;&quot;; // Provided at runtime
+        const modelEndpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=' + apiKey;
+
+        let models = [
+            {
+                id: 'nas-001',
+                name: 'Nexus Autonomy System (NAS)',
+                concept: 'A self-governing global economic engine designed to decouple human subsistence from mandatory labor using recursive AI agents.',
+                architecture: 'Uses a three-layered stack: Foundation Utility Matrix (FUM) for physical labor via Refactor Units; Allocative Resource Engine (ARE) managing UUV currency; and Human Volition Layer (HVL) for voluntary creativity.',
+                roadmap: ['Phase 1: Foundation (Year 1-5)', 'Phase 2: Economic Transition (Year 6-10)', 'Phase 3: Full Decoupling (Year 11-15)', 'Phase 4: Optimization (Year 16+)'],
+                impact: 'Eliminates systemic poverty, creates a global creative renaissance, and optimizes resource usage for planetary health.',
+                tags: ['Economics', 'AI', 'Post-Work']
+            }
+        ];
+
+        function showView(view) {
+            document.querySelectorAll('.view-section').forEach(v =&gt; v.classList.add('hidden'));
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+        }
+
+        function renderRegistry() {
+            const grid = document.getElementById('registryGrid');
+            grid.innerHTML = models.map(m =&gt; `
+                &lt;div class=&quot;model-card p-6 bg-white rounded-2xl cursor-pointer&quot; onclick=&quot;openModal('${m.id}')&quot;&gt;
+                    &lt;div class=&quot;flex flex-wrap gap-2 mb-4&quot;&gt;
+                        ${m.tags.map(t =&gt; `&lt;span class=&quot;text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 bg-slate-100 text-slate-500 rounded&quot;&gt;${t}&lt;/span&gt;`).join('')}
+                    &lt;/div&gt;
+                    &lt;h3 class=&quot;text-xl font-bold text-slate-900 mb-2&quot;&gt;${m.name}&lt;/h3&gt;
+                    &lt;p class=&quot;text-slate-500 text-sm line-clamp-3 leading-relaxed&quot;&gt;${m.concept}&lt;/p&gt;
+                    &lt;div class=&quot;mt-6 pt-4 border-t border-slate-50 flex justify-between items-center&quot;&gt;
+                        &lt;span class=&quot;text-xs font-bold text-indigo-600&quot;&gt;Explore Model &lt;i class=&quot;fas fa-arrow-right ml-1&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            `).join('');
+        }
+
+        function openModal(id) {
+            const m = models.find(item =&gt; item.id === id);
+            if (!m) return;
+            document.getElementById('modalTitle').textContent = m.name;
+            document.getElementById('modalDesc').textContent = m.concept;
+            document.getElementById('modalImpact').textContent = m.impact;
+            document.getElementById('modalTech').innerHTML = m.architecture.split('. ').map(s =&gt; `&lt;p&gt;${s}.&lt;/p&gt;`).join('');
+            document.getElementById('modalRoadmap').innerHTML = m.roadmap.map((step, i) =&gt; `&lt;div class=&quot;flex gap-2&quot;&gt;&lt;span&gt;${i+1}.&lt;/span&gt;&lt;p&gt;${step}&lt;/p&gt;&lt;/div&gt;`).join('');
+            document.getElementById('modelModal').classList.remove('hidden');
+            document.body.classList.add('modal-active');
+        }
+
+        function closeModal() {
+            document.getElementById('modelModal').classList.add('hidden');
+            document.body.classList.remove('modal-active');
+        }
+
+        async function generateModel() {
+            const domain = document.getElementById('domainInput').value.trim();
+            if (!domain) return;
+            const btn = document.getElementById('generateBtn');
+            const loader = document.getElementById('loadingState');
+            btn.disabled = true;
+            loader.classList.remove('hidden');
+
+            const systemPrompt = `Architect a revolutionary system model. Respond with exactly 6 sections separated by '---SECTION-SPLIT---': 1. Name 2. Concept Summary 3. Technical Architecture 4. Roadmap (list) 5. Global Impact 6. Tags (comma separated).`;
+
+            try {
+                const response = await fetch(modelEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Architect a solution for: ${domain}` }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+                const data = await response.json();
+                const text = data.candidates[0].content.parts[0].text;
+                const parts = text.split('---SECTION-SPLIT---').map(p =&gt; p.trim());
+
+                if (parts.length &gt;= 6) {
+                    const newModel = {
+                        id: 'gen-' + Date.now(),
+                        name: parts[0],
+                        concept: parts[1],
+                        architecture: parts[2],
+                        roadmap: parts[3].split('\n'),
+                        impact: parts[4],
+                        tags: parts[5].split(',').map(t =&gt; t.trim())
+                    };
+                    models.unshift(newModel);
+                    renderRegistry();
+                    showView('registry');
+                    openModal(newModel.id);
+                }
+            } catch (err) {
+                console.error(err);
+                alert(&quot;Neural connection timed out.&quot;);
+            } finally {
+                btn.disabled = false;
+                loader.classList.add('hidden');
+            }
+        }
+
+        window.onload = renderRegistry;
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
